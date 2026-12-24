@@ -41,7 +41,7 @@ The figures below were calculated from the data stored in the `.pbix` file.
 
 ## Data and model
 
-The source is the dataset "Ensayos de gases efecto invernadero y consumos" of the Argentine Ministry of Environment and Sustainable Development, published on [datos.gob.ar](https://www.datos.gob.ar/dataset). It was split in Excel into four tables that share a vehicle identifier.
+The source is the dataset "Ensayos de gases efecto invernadero y consumos" of the Argentine Ministry of Environment and Sustainable Development, published on [datos.gob.ar](https://www.datos.gob.ar/dataset). The source CSV and the Excel workbook used by the report are in a [public folder](https://drive.google.com/drive/folders/1NCbCmMAZwEPKfE1FYcOACoy1-KTDGEoW). The data were split in Excel into four tables that share a vehicle identifier.
 
 | Table | Content |
 |---|---|
@@ -52,18 +52,18 @@ The source is the dataset "Ensayos de gases efecto invernadero y consumos" of th
 
 ## Getting started
 
-Use the published link, or open `sustainable-performance.pbix` in Power BI Desktop. The file contains the data, so the pages can be explored without other sources. A data refresh needs the Excel workbook at its original local path, and that workbook is not in the repository.
+Use the published link, or open `sustainable-performance.pbix` in Power BI Desktop. The file contains the data, so the pages can be explored without other sources. A data refresh needs the workbook from the public folder above and a change of the file path in Power Query.
 
 ## Limitations
 
-- On the Evolución page, the titles of the two cards are exchanged: "Maxima Emisión" shows consumption and "Consumo Maximo" shows CO2. The page also opens with a selection of brands, not with all of them.
-- Missing values were replaced with constants in Power Query: 4 l/100 km for urban and extra-urban consumption, 1,499 cm³ for displacement and 19 April 2018 for the certificate date. Two vehicles keep an invalid displacement of 1 cm³ and were left out of the displacement correlations above.
+- On the Evolución page, the titles of the two cards are exchanged: "Maxima Emisión" shows consumption and "Consumo Maximo" shows CO2. The brand filter offers 12 of the 52 brands and opens with six of them selected; the selection must be cleared to see all vehicles.
+- Missing values were replaced with constants in Power Query: 4 l/100 km for urban and extra-urban consumption, 1,499 cm³ for displacement and 19 April 2018 for the certificate date. This affects 5, 1 and 18 records; one urban consumption of 0 was also changed to 4.3. Combined consumption and CO2, the values used in the findings, have no gaps. Two vehicles keep an invalid displacement of 1 cm³ and were left out of the displacement correlations above.
 - Early years have very few records: two vehicles in 2011, one in 2012 and two in 2013. The 2013 peak mentioned in the report depends on two vehicles.
 - The averages describe certified configurations. They are not weighted by sales or by vehicles in use.
-- The report cites 864 records; the file contains 863.
+- The report cites 864 records. The source file has 863 plus a header row, so no record is missing.
 
 ## Authorship and licence
 
 Final project by Alan Salazar for the Data Analytics course at Coderhouse, December 2022.
 
-Released under the [MIT License](LICENSE). The licence does not cover the ministry's data, or the illustrations and icons in the dashboard, whose origin is not recorded.
+Released under the [MIT License](LICENSE). The licence does not cover the ministry's data, or the illustrations, icons and photographs in the dashboard and the report, whose origin is not recorded.
