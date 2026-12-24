@@ -1,46 +1,69 @@
-# SustainablePerformance-CO2Emission
+# Vehicle Fuel Consumption and CO2 Dashboard
 
-### Data Theme Description
-In this project, we aim to assess the significant environmental impact due
-to the considerable emission of Carbon Dioxide under driving cycle (CO2) and the high
-country-level fuel demand for combustion-based vehicles.
+Power BI report on the fuel consumption and CO2 emissions of vehicles certified in Argentina. It covers 863 vehicle configurations from 52 brands, with certificates signed between October 2011 and August 2022. The project cleans the public test records in Power Query, models them as related tables and presents them in four interactive pages, to show how engine displacement, fuel type and brand relate to consumption and emissions. The dashboard and its [34-page report](docs/report.es.pdf) are in Spanish.
 
-Data will also consider differentiating factors in emissions and
-fuel consumption among vehicles, such as; Brand, Type, Engine Capacity,
-Consumption, Fuel Type, among others, allowing the identification of any
-common variable.
+**Technologies:** Power BI, Power Query (M), DAX, Excel.
 
-This was conducted using a "Greenhouse Gas Tests and Consumption" database, provided by the "Ministry of Environment and Sustainable
-Development. Coordination of Vehicle Emissions" with a list of 864
-various brands and models, where values were provided by
-different Laboratories that conducted a specific test on each vehicle.
+[Open the published dashboard](https://app.powerbi.com/view?r=eyJrIjoiY2YyMjY0ZTctMzFhYy00MmYzLTk0YjQtYzQ0MzcwYjZjMTNjIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9) (no account required; the link worked on 24 December 2026).
 
-### Hypothesis
-The project's purpose is to make visible and raise awareness about the severity of
-emissions, where CO2 is the main greenhouse gas on
-our planet, along with the strong fuel demand caused by
-vehicles. To achieve this, the data will be very useful as they
-provide real values for each vehicle, such as CO2 Emission in
-g/km unit, Fuel consumption in urban/extra-urban areas,
-as well as a mixed consumption, lts/100km, allowing the identification of each vehicle
-with certain variables, specifically, <a higher engine capacity, higher
-consumption and emission>.
+<p align="center">
+  <img src="docs/images/dashboard_vehicle_dimensions.png" alt="Dashboard page with maximum consumption of 15.50 l/100 km, maximum emission of 382 g/km, average emission of 182.53 g/km, average consumption of 7.69 l/100 km, and rankings of five brands by highest consumption and lowest emissions" width="820">
+</p>
+<p align="center"><em>Vehicle dimensions page: consumption and emissions, filtered by engine displacement and fuel type.</em></p>
 
-Overall, the aim is to provide valuable information about the carbon footprint
-of the transportation sector with the capability of helping lawmakers, vehicle
-manufacturers, and individuals to **understand** and **reduce** their emissions.
+## Pages
 
-### Scope
-- Support decision-making for environmental organizations, where they can
-identify the most effective ways to reduce anthropogenic contaminations.
+| Page | Content |
+|---|---|
+| Portada | Cover with navigation |
+| Dimensiones | Maximum and average values, five brands with the highest consumption and five with the lowest emissions; filters by displacement and fuel |
+| Evolución | Average consumption and emissions by certificate year; filters by year and brand |
+| Eficiencia | Scatter plot of consumption against emissions by brand and fuel, with a tooltip page |
 
-- Intend to further encourage the arrival of electric and hybrid cars in our
-country, being one of the least advanced, with minimal production and having
-few charging points across the country.
+## Findings
 
-## Understanding of Files
+The figures below were calculated from the data stored in the `.pbix` file.
 
-- **Dashboard_SustainablePerformance.pbix** In this file, you will find the final dashboard in the PowerBI application.
-- **Documentation_SustainablePerformance.pdf** This document details all the steps implemented in the project. I recommend reading it for a better understanding of the dashboard.
-- **PowerBiService-Sustainable Performance** This file contains the link to the project for viewing and interacting with the dashboard without needing the PowerBI application installed.
+| Fuel | Vehicles | Mean combined consumption (l/100 km) | Mean CO2 (g/km) |
+|---|---:|---:|---:|
+| Petrol | 630 | 7.85 | 182.1 |
+| Diesel | 153 | 7.72 | 203.0 |
+| Hybrid | 80 | 6.34 | 146.5 |
+| All | 863 | 7.69 | 182.5 |
 
+- Consumption and CO2 are almost proportional (Pearson correlation 0.95). Displacement correlates less closely with consumption (0.71) and CO2 (0.70).
+- There is no steady decrease over time. Mean CO2 was 180.8 g/km for certificates of 2017, 197.6 in 2020 and 170.3 in 2022.
+
+<p align="center">
+  <img src="docs/images/dashboard_brand_efficiency.png" alt="Scatter plot of average consumption against average CO2 emissions, one point per brand and fuel type; hybrids are concentrated at the lower left and RAM, Maserati and Ferrari at the upper right" width="820">
+</p>
+<p align="center"><em>Brand efficiency page: average CO2 in g/km (horizontal) and combined consumption in l/100 km (vertical).</em></p>
+
+## Data and model
+
+The source is the dataset "Ensayos de gases efecto invernadero y consumos" of the Argentine Ministry of Environment and Sustainable Development, published on [datos.gob.ar](https://www.datos.gob.ar/dataset). It was split in Excel into four tables that share a vehicle identifier.
+
+| Table | Content |
+|---|---|
+| `Vehiculos`, `Consumos`, `Emision`, `Ensayos` | Vehicle attributes, consumption, CO2 and test records; one row per vehicle, one-to-one relationships |
+| `Calendar` | Daily calendar created in DAX and related to the certificate date |
+| `Marcas` | Averages for 85 combinations of brand and fuel, built in Power Query for the scatter plot |
+| `Medidas` | Five DAX measures: average and maximum CO2; average, maximum and minimum consumption |
+
+## Getting started
+
+Use the published link, or open `sustainable-performance.pbix` in Power BI Desktop. The file contains the data, so the pages can be explored without other sources. A data refresh needs the Excel workbook at its original local path, and that workbook is not in the repository.
+
+## Limitations
+
+- On the Evolución page, the titles of the two cards are exchanged: "Maxima Emisión" shows consumption and "Consumo Maximo" shows CO2. The page also opens with a selection of brands, not with all of them.
+- Missing values were replaced with constants in Power Query: 4 l/100 km for urban and extra-urban consumption, 1,499 cm³ for displacement and 19 April 2018 for the certificate date. Two vehicles keep an invalid displacement of 1 cm³ and were left out of the displacement correlations above.
+- Early years have very few records: two vehicles in 2011, one in 2012 and two in 2013. The 2013 peak mentioned in the report depends on two vehicles.
+- The averages describe certified configurations. They are not weighted by sales or by vehicles in use.
+- The report cites 864 records; the file contains 863.
+
+## Authorship and licence
+
+Final project by Alan Salazar for the Data Analytics course at Coderhouse, December 2022.
+
+Released under the [MIT License](LICENSE). The licence does not cover the ministry's data, or the illustrations and icons in the dashboard, whose origin is not recorded.
