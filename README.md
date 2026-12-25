@@ -1,6 +1,10 @@
 # Vehicle Fuel Consumption and CO2 Dashboard
 
-Power BI report on the fuel consumption and CO2 emissions of vehicles certified in Argentina. It covers 863 vehicle configurations from 52 brands, with certificates signed between October 2011 and August 2022. The project cleans the public test records in Power Query, models them as related tables and presents them in four interactive pages, to show how engine displacement, fuel type and brand relate to consumption and emissions. The dashboard and its [34-page report](docs/report.es.pdf) are in Spanish.
+**Which vehicles consume and emit the most.**
+
+This project comes from the need to compare the fuel consumption and the emissions of vehicles without working through raw test records. Its main value is an interactive dashboard, open to anyone, that shows how brands, engines and fuels differ and how they have changed over time.
+
+The project is a Power BI report on vehicles certified in Argentina. It covers 863 vehicle configurations from 52 brands, with certificates signed between October 2011 and August 2022. The project cleans the public test records in Power Query, models them as related tables and presents them in four interactive pages, to show how engine displacement, fuel type and brand relate to consumption and emissions. The dashboard and its [34-page report](docs/report.es.pdf) are in Spanish.
 
 **Technologies:** Power BI, Power Query (M), DAX, Excel.
 
